@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emergency Resource Distribution</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background-color: #f4f6f8;
+        }
+
+        header {
+            background-color: #d62828;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 80%;
+            margin: auto;
+            padding: 20px;
+        }
+
+        form {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+        }
+
+        input, select, button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+        }
+
+        button {
+            background-color: #003049;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #005f73;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        li {
+            background: white;
+            padding: 10px;
+            margin-top: 10px;
+            border-radius: 5px;
+        }
+
+        footer {
+            text-align: center;
+            background: #222;
+            color: white;
+            padding: 15px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>🚑 Emergency Resource Distribution</h1>
+    <p>Helping Communities During Emergencies</p>
+</header>
+
+<div class="container">
+
+    <h2>Request Resources</h2>
+
+    <form id="resourceForm">
+        <input type="text" id="name" placeholder="Your Name" required>
+
+        <input type="text" id="location" placeholder="Location" required>
+
+        <select id="resource">
+            <option value="Food">Food</option>
+            <option value="Water">Water</option>
+            <option value="Medicine">Medicine</option>
+            <option value="Shelter">Shelter</option>
+        </select>
+
+        <button type="submit">Submit Request</button>
+    </form>
+
+    <h2>Requests List</h2>
+    <ul id="requestList"></ul>
+
+</div>
+
+<footer>
+    <p>© 2026 Emergency Resource Distribution System</p>
+</footer>
+
+<script>
+    const form = document.getElementById("resourceForm");
+    const list = document.getElementById("requestList");
+
+    form.addEventListener("submit", function(event) {
+        event.preventDefault();
+
+        let name = document.getElementById("name").value;
+        let location = document.getElementById("location").value;
+        let resource = document.getElementById("resource").value;
+
+        let li = document.createElement("li");
+        li.textContent = name + " from " + location + " needs " + resource;
+
+        list.appendChild(li);
+
+        form.reset();
+    });
+</script>
+
+</body>
+</html>
